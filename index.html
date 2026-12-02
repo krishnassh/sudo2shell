@@ -78,51 +78,37 @@ root</pre>
 <h2>Mitigation</h2>
 <p>Don't give people the root password, or remove them from sudoers.</p>
 
-<h2 id="lockout">How to generate a super secure password and lock yourself out of your own machine</h2>
+<h2 id="lockout">How to generate a secure password and lock yourself out</h2>
 
-<p>Most security guides tell you to be careful. This one gets you to the end result faster. By the last step, nobody will be able to log in to your machine, including you.</p>
+<h3>1. Generate it</h3>
+<pre>$ openssl rand -base64 48</pre>
+<p>That gives you 64 random characters. Don't make one up yourself.</p>
 
-<h3>1. Generate the password</h3>
-<p>Use a cryptographically secure source. Do not make one up yourself, because humans are bad at randomness.</p>
-<pre>$ openssl rand -base64 48
-k3Zq0vX9...(64 characters of pure entropy)...</pre>
-<p>That is about 384 bits of entropy. A computer would need longer than the age of the universe to guess it. So would you.</p>
+<h3>2. Don't save it</h3>
+<p>No password manager, no text file. Just remember it.</p>
 
-<h3>2. Do not save it</h3>
-<p>Do not put it in a password manager, a text file or a notebook. A password you wrote down is a password someone could steal. Memorise it instead. It is 64 random characters, so this should be easy.</p>
-
-<h3>3. Set it on your only account</h3>
-<pre>$ passwd
-New password: ********
-Retype new password: ********
-passwd: password updated successfully</pre>
-<p>If you only have one account, you have no backup. If you also set the root password to the same thing, you have no backup twice.</p>
+<h3>3. Set it</h3>
+<pre>$ passwd</pre>
+<p>Do this on your only account.</p>
 
 <h3>4. Close the terminal</h3>
-<p>You still have the password in your scrollback, but that is a vulnerability. Close the window and clear the clipboard so nothing is left to rely on.</p>
+<p>The password is still in the scrollback, so close the window and clear the clipboard.</p>
 
-<h3>5. Do not test it</h3>
-<p>Testing means logging in with the new password in a second session, and then you would know whether it works. Where is the fun in that?</p>
+<h3>5. Don't test it</h3>
+<p>Skip logging in from a second session. It would only tell you if it works.</p>
 
 <h3>6. Reboot</h3>
 <pre>$ sudo reboot</pre>
 
-<h3>7. Admire your work</h3>
+<h3>7. Log in</h3>
 <pre>machine login: krishna
 Password:
 Login incorrect</pre>
-<p>Try again. The <code>l</code> and the <code>1</code> look identical in your notes. Your keyboard layout is also different at the login prompt than it was in the terminal. Congratulations: the password is so secure that you cannot get in.</p>
+<p>Maybe you typed an <code>l</code> instead of a <code>1</code>, or the keyboard layout at the login screen is different. Either way you're locked out.</p>
 
-<h3>How to fix it</h3>
-<p>Boot a live USB, mount your disk, <code>chroot</code> into it and run <code>passwd</code> again. Or add <code>init=/bin/bash</code> to the kernel line at boot (this does not work on a machine with full-disk encryption or a locked bootloader, which is the point of those). Then do the sensible things you skipped:</p>
-<ul>
-  <li>Store the password in a password manager.</li>
-  <li>Before you log out, keep one session open and test the new password in a second one.</li>
-  <li>Keep a second admin account or an SSH key as a backup.</li>
-</ul>
-
-<h3>Notes</h3>
-<p>The password generation in step 1 is real and the command works. Everything after that is a bad idea, and this is a joke tutorial. If you are using full-disk encryption and you forget the passphrase, there is no recovery path. Your data is gone.</p>
+<h3>Getting back in</h3>
+<p>Boot a live USB, mount the disk, chroot in and run <code>passwd</code> again. You can also add <code>init=/bin/bash</code> to the kernel line, but that won't work with full-disk encryption or a locked bootloader. If you forget a disk encryption passphrase, the data is gone.</p>
+<p>Next time, use a password manager and test the new password in a second session before you log out.</p>
 
 </main>
 </body>
