@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sudo2shell</title>
+<style>
+  body {
+    max-width: 640px; margin: 48px auto; padding: 0 20px;
+    font: 18px/1.6 Georgia, serif; color: #222; background: #fff;
+  }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 36px; }
+  .by { color: #666; margin-top: 0; }
+  pre, code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  pre { background: #f4f4f4; padding: 14px; overflow-x: auto; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<h1>sudo2shell</h1>
+<p class="by">by KrishnaSSH</p>
+
+<p>A Linux privilege escalation. You become root.</p>
+
+<h2>Reproduce</h2>
+<ol>
+  <li>Open a terminal.</li>
+  <li>Type <code>sudo -s</code> and press Enter.</li>
+  <li>Enter your root password and press Enter.</li>
+  <li>You are root.</li>
+</ol>
+
+<pre>$ sudo -s
+[sudo] password for user:
+# whoami
+root</pre>
+
+<h2>Notes</h2>
+<p>This only works if you have the password and are allowed to use sudo, so it is the intended behavior of sudo and not a vulnerability. It won't get a CVE number.</p>
+
+<h2>Mitigation</h2>
+<p>Don't give people the root password, or remove them from sudoers.</p>
+
+</body>
+</html>
