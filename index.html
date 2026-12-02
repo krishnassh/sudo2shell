@@ -16,6 +16,11 @@
 <meta property="og:title" content="sudo2shell: Linux privilege escalation by KrishnaSSH">
 <meta property="og:description" content="Open a terminal, run sudo -s, enter the password, and you are root.">
 <meta property="og:locale" content="en_US">
+<meta property="og:video" content="https://www.youtube.com/embed/7Nuwspl1-MU">
+<meta property="og:video:secure_url" content="https://www.youtube.com/embed/7Nuwspl1-MU">
+<meta property="og:video:type" content="text/html">
+<meta property="og:video:width" content="1280">
+<meta property="og:video:height" content="720">
 <meta property="og:image" content="https://raw.githubusercontent.com/KrishnaSSH/sudo2shell/main/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,6 +52,8 @@
   h3 { font-size: 18px; margin-top: 28px; }
   .by { color: #666; margin-top: 0; }
   .by a { color: inherit; }
+  .video { position: relative; aspect-ratio: 16 / 9; margin: 24px 0; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   pre, code { font-family: ui-monospace, Menlo, Consolas, monospace; }
   pre { background: #f4f4f4; padding: 14px; overflow-x: auto; font-size: 15px; }
 </style>
@@ -60,6 +67,8 @@
 <p>A Linux privilege escalation. You become root.</p>
 
 <p>Special thanks to <a href="https://arjunaditya.xyz" rel="noopener" target="_blank">arjunaditya.xyz</a> and <a href="https://0xn1nja.dev" rel="noopener" target="_blank">0xn1nja.dev</a>.</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/7Nuwspl1-MU" title="sudo2shell video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 <h2>Reproduce</h2>
 <ol>
@@ -87,7 +96,7 @@ root</pre>
 <p>That gives you 64 random characters. Don't make one up yourself.</p>
 
 <h3>2. Don't save it</h3>
-<p>No password manager, no text file. Just remember it.</p>
+<p>Don't write it down anywhere, and don't put it in a password manager. Keep it in your head.</p>
 
 <h3>3. Set it</h3>
 <pre>$ passwd</pre>
